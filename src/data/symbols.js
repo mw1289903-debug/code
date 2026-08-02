@@ -1,0 +1,36 @@
+// Tracked EGX (Egyptian Exchange) stocks.
+// `symbol` uses the Yahoo Finance ticker convention for EGX-listed shares (".CA" suffix).
+const SYMBOLS = [
+  { symbol: "COMI.CA", name: "Commercial International Bank", sector: "Banking" },
+  { symbol: "HRHO.CA", name: "EFG Hermes Holding", sector: "Financial Services" },
+  { symbol: "TMGH.CA", name: "Talaat Moustafa Group", sector: "Real Estate" },
+  { symbol: "SWDY.CA", name: "Elsewedy Electric", sector: "Industrial" },
+  { symbol: "EAST.CA", name: "Eastern Company", sector: "Tobacco/Consumer" },
+  { symbol: "ETEL.CA", name: "Telecom Egypt", sector: "Telecom" },
+  { symbol: "ORAS.CA", name: "Orascom Construction", sector: "Construction" },
+  { symbol: "ORHD.CA", name: "Orascom Development Egypt", sector: "Real Estate" },
+  { symbol: "EFIH.CA", name: "e-finance for Digital and Financial Investments", sector: "Fintech" },
+  { symbol: "ABUK.CA", name: "Abou Kir Fertilizers", sector: "Chemicals" },
+  { symbol: "SKPC.CA", name: "Sidi Kerir Petrochemicals", sector: "Petrochemicals" },
+  { symbol: "HELI.CA", name: "Heliopolis Housing", sector: "Real Estate" },
+  { symbol: "EKHO.CA", name: "Egypt Kuwait Holding", sector: "Diversified" },
+  { symbol: "ESRS.CA", name: "Ezz Steel", sector: "Steel" },
+  { symbol: "MFPC.CA", name: "Misr Fertilizers Production (MOPCO)", sector: "Chemicals" },
+  { symbol: "JUFO.CA", name: "Juhayna Food Industries", sector: "Food & Beverage" },
+  { symbol: "MNHD.CA", name: "Madinet Nasr Housing", sector: "Real Estate" },
+  { symbol: "CIEB.CA", name: "Credit Agricole Egypt", sector: "Banking" },
+  { symbol: "ADIB.CA", name: "Abu Dhabi Islamic Bank Egypt", sector: "Banking" },
+  { symbol: "PHDC.CA", name: "Palm Hills Developments", sector: "Real Estate" },
+  { symbol: "AMOC.CA", name: "Alexandria Mineral Oils", sector: "Energy" },
+  { symbol: "SUGR.CA", name: "Delta Sugar", sector: "Food & Beverage" },
+  { symbol: "ISPH.CA", name: "Ibnsina Pharma", sector: "Healthcare" },
+  { symbol: "CLHO.CA", name: "Cleopatra Hospitals Group", sector: "Healthcare" },
+  { symbol: "EGAL.CA", name: "Egypt Aluminum", sector: "Industrial" },
+  { symbol: "ORWE.CA", name: "Oriental Weavers", sector: "Textiles" },
+  { symbol: "RAYA.CA", name: "Raya Holding", sector: "Technology" },
+  { symbol: "QNBA.CA", name: "QNB Al Ahli Bank", sector: "Banking" },
+  { symbol: "EGTS.CA", name: "Egyptian Transport (Egytrans)", sector: "Logistics" },
+  { symbol: "SAUD.CA", name: "Saudi Egyptian Investment & Finance", sector: "Financial Services" },
+];
+
+module.exports = SYMBOLS;

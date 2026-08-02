@@ -1,0 +1,19 @@
+{
+  "name": "egx-stock-tracker",
+  "version": "1.0.0",
+  "description": "Egyptian Stock Exchange (EGX) tracker: live prices, top performers, most traded, news, growth history and a naive price predictor.",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "rss-parser": "^3.13.0"
+  }
+}

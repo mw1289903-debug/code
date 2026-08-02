@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EGX Tracker — Egyptian Stock Market</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark">EGX</span>
+      <span class="brand-name">Egyptian Stock Market Tracker</span>
+    </div>
+    <div class="header-meta">
+      <span id="last-updated">Loading…</span>
+      <button id="refresh-btn" title="Refresh now">&#8635; Refresh</button>
+    </div>
+  </header>
+
+  <div class="disclaimer">
+    Data is sourced from Yahoo Finance's public endpoints for EGX-listed shares and unofficial
+    Egyptian business news feeds; it may be delayed or occasionally unavailable. Predicted prices
+    are a simple statistical projection — <strong>not financial advice</strong>.
+  </div>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="dashboard">Live Prices</button>
+    <button class="tab-btn" data-tab="performers">Top Performers</button>
+    <button class="tab-btn" data-tab="traded">Most Traded</button>
+    <button class="tab-btn" data-tab="news">News</button>
+    <button class="tab-btn" data-tab="calculator">Growth Calculator</button>
+  </nav>
+
+  <main>
+    <section id="tab-dashboard" class="tab-panel active">
+      <div class="panel-controls">
+        <input id="search-box" type="search" placeholder="Search symbol or company…" />
+      </div>
+      <div class="table-wrap">
+        <table id="quotes-table">
+          <thead>
+            <tr>
+              <th data-sort="symbol">Symbol</th>
+              <th data-sort="name">Company</th>
+              <th data-sort="price">Price (EGP)</th>
+              <th data-sort="changePercent">1D %</th>
+              <th data-sort="volume">Volume</th>
+              <th>1W</th>
+              <th>1M</th>
+              <th>3M</th>
+              <th>1Y</th>
+              <th>5Y</th>
+            </tr>
+          </thead>
+          <tbody id="quotes-body">
+            <tr><td colspan="10" class="empty-row">Loading live quotes…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-performers" class="tab-panel">
+      <div class="panel-controls">
+        <label>Period:
+          <select id="performers-period">
+            <option value="1d">1 Day</option>
+            <option value="1w">1 Week</option>
+            <option value="1mo">1 Month</option>
+            <option value="3mo">3 Months</option>
+            <option value="1y">1 Year</option>
+            <option value="5y">5 Years</option>
+          </select>
+        </label>
+        <label>Show:
+          <select id="performers-direction">
+            <option value="best">Best performers</option>
+            <option value="worst">Worst performers</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table id="performers-table">
+          <thead>
+            <tr><th>#</th><th>Symbol</th><th>Company</th><th>Price</th><th>Growth %</th></tr>
+          </thead>
+          <tbody id="performers-body">
+            <tr><td colspan="5" class="empty-row">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-traded" class="tab-panel">
+      <div class="table-wrap">
+        <table id="traded-table">
+          <thead>
+            <tr><th>#</th><th>Symbol</th><th>Company</th><th>Price</th><th>Volume</th></tr>
+          </thead>
+          <tbody id="traded-body">
+            <tr><td colspan="5" class="empty-row">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-news" class="tab-panel">
+      <div id="news-list" class="news-list">Loading news…</div>
+    </section>
+
+    <section id="tab-calculator" class="tab-panel">
+      <div class="calculator-grid">
+        <div class="calc-card">
+          <h3>Manual Growth Calculator</h3>
+          <label>Initial amount (EGP)
+            <input id="calc-principal" type="number" value="10000" min="0" />
+          </label>
+          <label>Annual growth rate (%)
+            <input id="calc-rate" type="number" value="15" step="0.1" />
+          </label>
+          <label>Years
+            <input id="calc-years" type="number" value="5" min="0" step="0.5" />
+          </label>
+          <label>Compounding
+            <select id="calc-compounding">
+              <option value="1">Annually</option>
+              <option value="4">Quarterly</option>
+              <option value="12">Monthly</option>
+              <option value="365">Daily</option>
+            </select>
+          </label>
+          <button id="calc-run">Calculate</button>
+          <div id="calc-result" class="calc-result"></div>
+        </div>
+
+        <div class="calc-card">
+          <h3>Based on a Real Stock's Historical Return</h3>
+          <label>Stock
+            <select id="calc-symbol"></select>
+          </label>
+          <label>Historical period
+            <select id="calc-period">
+              <option value="1d">1 Day</option>
+              <option value="1w">1 Week</option>
+              <option value="1mo">1 Month</option>
+              <option value="3mo">3 Months</option>
+              <option value="1y" selected>1 Year</option>
+              <option value="5y">5 Years</option>
+            </select>
+          </label>
+          <label>Amount invested (EGP)
+            <input id="calc-stock-principal" type="number" value="10000" min="0" />
+          </label>
+          <button id="calc-stock-run">Calculate</button>
+          <div id="calc-stock-result" class="calc-result"></div>
+          <p class="calc-note">
+            Projects what your investment would be worth if the stock repeats its own trailing
+            return for the selected period. Past performance does not guarantee future results.
+          </p>
+        </div>
+
+        <div class="calc-card">
+          <h3>Predicted Next-Trade Price</h3>
+          <label>Stock
+            <select id="predict-symbol"></select>
+          </label>
+          <button id="predict-run">Predict</button>
+          <div id="predict-result" class="calc-result"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="stock-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close">&times;</button>
+      <h2 id="modal-title">Symbol</h2>
+      <div class="modal-stats" id="modal-stats"></div>
+      <canvas id="modal-chart" height="120"></canvas>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
